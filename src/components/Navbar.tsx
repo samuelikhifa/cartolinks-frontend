@@ -11,17 +11,16 @@ import {
   Zap,
   Edit3,
   FolderOpen,
-  Search
 } from 'lucide-react';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, type SVGProps, type ComponentType } from 'react';
 import { Avatar } from './ui/Avatar';
 import { Button } from './ui/Button';
 import { ThemeToggle } from './ui/ThemeToggle';
 
 type NavItem = {
   name: string;
-  icon: React.ComponentType<any>;
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
   href: string;
 };
 

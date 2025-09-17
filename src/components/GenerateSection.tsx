@@ -12,13 +12,13 @@ import {
   Settings,
   Music
 } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type SVGProps, type ComponentType } from 'react';
 
 type ToolCard = {
   id: number;
   title: string;
   description: string;
-  icon: React.ComponentType<any>;
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
   color: string;
   status?: string;
 };
@@ -100,10 +100,6 @@ export function GenerateSection() {
       return () => clearInterval(timer);
     }
   }, [isPaused, totalPages]);
-
-  const nextPage = () => {
-    setCurrentPage((prevPage) => (prevPage >= totalPages - 1 ? 0 : prevPage + 1));
-  };
 
   const getCurrentPageTools = () => {
     const startIndex = currentPage * cardsPerPage;

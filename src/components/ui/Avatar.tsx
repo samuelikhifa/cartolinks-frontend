@@ -1,4 +1,4 @@
-import { User } from 'lucide-react';
+import Image from 'next/image';
 
 interface AvatarProps {
   src?: string;
@@ -10,9 +10,11 @@ interface AvatarProps {
 export function Avatar({ src, alt = '', fallback = 'U', className = '' }: AvatarProps) {
   if (src) {
     return (
-      <img
+      <Image
         src={src}
         alt={alt}
+        width={32}
+        height={32}
         className={`h-8 w-8 rounded-full object-cover ${className}`}
       />
     );
